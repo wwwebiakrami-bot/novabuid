@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBuild | Luxury Architecture & Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="site-header">
+        <div class="header-container">
+            <h1 class="logo">NOVABUILD</h1>
+            <p class="tagline">Precision Architecture & Luxury Engineering Portfolio</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content-wrapper">
+        
+        <!-- Portfolio Section -->
+        <section class="section">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="portfolio-grid">
+                
+                <article class="portfolio-card">
+                    <div class="card-visual-box">
+                        <span class="project-badge">PROJECT 01</span>
+                        <h3>Modern Villa Design</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>High-end residential architectural blueprint and 3D luxury modeling for modern estates.</p>
+                    </div>
+                </article>
+
+                <article class="portfolio-card">
+                    <div class="card-visual-box">
+                        <span class="project-badge">PROJECT 02</span>
+                        <h3>Structural Concept Plan</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Precision engineering, layout optimization and advanced structural blueprinting.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Estimator Section -->
+        <section class="section">
+            <h2 class="section-title">Instant Project Estimator</h2>
+            <div class="estimator-box">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="service">Service Type</label>
+                        <input type="text" id="service" placeholder="e.g., Luxury Villa Architecture" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">Total Area (m²)</label>
+                        <input type="number" id="area" placeholder="e.g., 250" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Project Specifications</label>
+                        <textarea id="notes" placeholder="Enter details or special requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Calculate Estimate</button>
+                </form>
+                <div id="result" class="result-box" style="display:none;"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>Official Company Escrow Wallet (USDT - TRC20):</p>
+        <div class="wallet-badge">GAPGPTMASKTOKEN3sta9u4w6bwX0X</div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
