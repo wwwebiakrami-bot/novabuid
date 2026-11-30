@@ -1,1 +1,165 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaBuild | Global Architecture & Construction</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: #0b0b0b; color: #f0f0f0; line-height: 1.6; padding-bottom: 50px; }
+    .top-gold-bar { height: 4px; background: linear-gradient(90deg, #996515, #d4af37, #f7d774, #d4af37, #996515); width: 100%; }
+    header { padding: 35px 20px; text-align: center; background: #121212; border-bottom: 1px solid #222; }
+    .badge { display: inline-block; padding: 5px 15px; border: 1px solid #d4af37; border-radius: 20px; font-size: 0.75rem; letter-spacing: 2px; color: #f7d774; text-transform: uppercase; margin-bottom: 12px; background: rgba(212, 175, 55, 0.08); }
+    .brand-title { font-size: 2.3rem; letter-spacing: 3px; color: #ffffff; text-transform: uppercase; font-weight: 800; }
+    .brand-subtitle { color: #d4af37; letter-spacing: 2px; font-size: 0.85rem; margin-top: 6px; text-transform: uppercase; font-weight: 600; }
+    .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+    .hero { text-align: center; margin-bottom: 40px; }
+    .hero h2 { font-size: 1.8rem; margin-bottom: 12px; color: #fff; }
+    .hero p { color: #aaa; max-width: 650px; margin: 0 auto; font-size: 0.95rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 45px; }
+    .service-card { background: #161616; border: 1px solid #292929; border-radius: 10px; padding: 22px; }
+    .service-card h3 { color: #f7d774; margin-bottom: 10px; font-size: 1.15rem; }
+    .service-card p { color: #999; font-size: 0.88rem; line-height: 1.5; }
+    .order-section { background: #141414; border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 12px; padding: 30px 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); }
+    .order-section h3 { color: #f7d774; font-size: 1.3rem; margin-bottom: 20px; border-bottom: 1px solid #262626; padding-bottom: 12px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; color: #d4af37; font-size: 0.88rem; margin-bottom: 7px; font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; background: #1c1c1c; border: 1px solid #333; border-radius: 6px; color: #fff; font-size: 0.95rem; outline: none; }
+    .price-box { background: #181818; border-left: 4px solid #d4af37; padding: 18px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+    .price-label { font-size: 0.8rem; color: #888; text-transform: uppercase; }
+    .price-value { font-size: 2rem; font-weight: 700; color: #f7d774; margin-top: 4px; }
+    .wallet-box { background: #0e0e0e; border: 1px dashed #d4af37; border-radius: 8px; padding: 16px; text-align: center; margin: 20px 0; }
+    .wallet-address { font-family: monospace; color: #fff; font-size: 0.92rem; display: block; margin: 10px 0; word-break: break-all; }
+    .btn-container { display: flex; gap: 12px; margin-top: 20px; }
+    .btn { flex: 1; padding: 14px; font-weight: 700; font-size: 0.9rem; text-align: center; border: none; border-radius: 6px; cursor: pointer; text-transform: uppercase; text-decoration: none; display: inline-block; }
+    .btn-tg { background: linear-gradient(135deg, #d4af37, #b8860b); color: #000; }
+    .btn-wa { background: #25d366; color: #fff; }
+    .btn-secondary { background: #222; color: #d4af37; border: 1px solid #d4af37; padding: 6px 12px; font-size: 0.8rem; cursor: pointer; border-radius: 4px; }
+    footer { text-align: center; padding: 25px; color: #555; font-size: 0.8rem; border-top: 1px solid #1a1a1a; margin-top: 50px; }
+    @media(max-width: 600px) { .btn-container { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+  <div class="top-gold-bar"></div>
+
+  <header>
+    <span class="badge">International Engineering Firm</span>
+    <h1 class="brand-title">NovaBuild</h1>
+    <div class="brand-subtitle">Architecture & Construction Co.</div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <h2>Engineering Precision & Luxury Architecture</h2>
+      <p>Custom architectural floor plans, structural layouts, and precision industrial 3D designs for global clients. Instant estimation & crypto settlement.</p>
+    </section>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>01. Architectural Plans</h3>
+        <p>Custom villa floor plans, residential blueprints, spatial layout optimization, and high-end modern engineering designs.</p>
+      </div>
+      <div class="service-card">
+        <h3>02. Structural Engineering</h3>
+        <p>Foundation diagrams, structural engineering calculations, load-bearing frameworks, and construction blueprints.</p>
+      </div>
+      <div class="service-card">
+        <h3>03. 3D CAD & Mechanical</h3>
+        <p>High-precision 3D parts modeling, mechanical blueprints, automotive luxury parts drafting, and STL/STEP engineering files.</p>
+      </div>
+    </div>
+
+    <div class="order-section">
+      <h3>Instant Project Estimator & Order Request</h3>
+      
+      <div class="form-group">
+        <label for="projectType">Engineering Service Type:</label>
+        <select id="projectType" onchange="calcTotal()">
+          <option value="1">Modern Villa & Architectural Floor Plan ($1.00 / m²)</option>
+          <option value="1.5">Full Structural & Construction Blueprints ($1.50 / m²)</option>
+          <option value="50">Custom 3D CAD & Mechanical Part Modeling (Flat $50+)</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="areaWrapper">
+        <label for="builtArea">Total Land / Built Area (m²):</label>
+        <input type="number" id="builtArea" value="180" min="20" oninput="calcTotal()">
+      </div>
+
+      <div class="form-group">
+        <label for="projectDetails">Project Specifications & Notes:</label>
+        <textarea id="projectDetails" rows="3" placeholder="Describe number of floors, luxury style, dimensions, or specific requirements..."></textarea>
+      </div>
+
+      <div class="price-box">
+        <div class="price-label">Estimated Fee (USDT TRC20):</div>
+        <div class="price-value" id="priceDisplay">180 USDT</div>
+      </div>
+
+      <div class="wallet-box">
+        <div style="font-size: 0.8rem; color: #888; margin-bottom: 5px;">Official Company Escrow Wallet (USDT - TRC20):</div>
+        <div class="wallet-address" id="companyWallet">GAPGPTMASKTOKEN3sta9u4w6bwX0X</div>
+        <button type="button" class="btn-secondary" onclick="copyWalletAddress()">Copy Wallet Address</button>
+      </div>
+
+      <div class="btn-container">
+        <button type="button" class="btn btn-tg" onclick="submitToTelegram()">
+          Send via Telegram (@Ebi_one)
+        </button>
+        <button type="button" class="btn btn-wa" onclick="submitToWhatsApp()">
+          Send via WhatsApp (@novabuildworld)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 NovaBuild Architecture & Construction Co. Global Rights Reserved.
+  </footer>
+
+  <script>
+    function calcTotal() {
+      const type = parseFloat(document.getElementById('projectType').value);
+      const area = parseFloat(document.getElementById('builtArea').value) || 0;
+      let total = 0;
+
+      if (type === 50) {
+        document.getElementById('areaWrapper').style.display = 'none';
+        total = 50;
+      } else {
+        document.getElementById('areaWrapper').style.display = 'block';
+        total = Math.round(area * type);
+      }
+
+      document.getElementById('priceDisplay').innerText = total + " USDT";
+    }
+
+    function copyWalletAddress() {
+      const addr = document.getElementById('companyWallet').innerText;
+      navigator.clipboard.writeText(addr);
+      alert("USDT (TRC20) Wallet copied to clipboard!");
+    }
+
+    function getOrderDetails() {
+      const service = document.getElementById('projectType').options[document.getElementById('projectType').selectedIndex].text;
+      const area = document.getElementById('builtArea').value;
+      const price = document.getElementById('priceDisplay').innerText;
+      const details = document.getElementById('projectDetails').value || "None";
+      
+      return "Hello NovaBuild Support,\n\nI want to initiate a project:\n- Service: " + service + "\n- Area: " + area + " m2\n- Quoted Fee: " + price + "\n- Notes: " + details;
+    }
+
+    function submitToTelegram() {
+      const text = encodeURIComponent(getOrderDetails());
+      window.open("https://t.me/Ebi_one?text=" + text, '_blank');
+    }
+
+    function submitToWhatsApp() {
+      const text = encodeURIComponent(getOrderDetails());
+      window.open("https://wa.me/novabuildworld?text=" + text, '_blank');
+    }
+  </script>
+</body>
+</html>
