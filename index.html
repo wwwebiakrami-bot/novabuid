@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBuild | Luxury Architecture & Design</title>
+    <style>
+        :root {
+            --bg-color: #080808;
+            --card-bg: #121212;
+            --border-color: #262626;
+            --gold: #d4af37;
+            --gold-hover: #f1c40f;
+            --text-main: #f0f0f0;
+            --text-muted: #888888;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        .site-header {
+            background-color: #000000;
+            border-bottom: 2px solid var(--gold);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .logo { color: var(--gold); font-size: 32px; font-weight: 800; letter-spacing: 3px; }
+        .tagline { color: var(--text-muted); font-size: 13px; margin-top: 8px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .content-wrapper { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
+        .section { margin-bottom: 60px; }
+        .section-title {
+            color: var(--gold);
+            font-size: 20px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .portfolio-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .portfolio-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+        .card-visual-box {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #1c1c1c, #0d0d0d);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+        }
+        .project-badge { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+        .card-visual-box h3 { color: #fff; font-size: 20px; }
+        .card-content { padding: 24px; }
+        .card-content p { color: var(--text-muted); font-size: 14px; }
+        .estimator-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 35px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-color);
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 15px;
+        }
+        input:focus, textarea:focus { border-color: var(--gold); outline: none; }
+        textarea { resize: vertical; min-height: 110px; }
+        .submit-btn {
+            width: 100%;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+        .submit-btn:hover { background: var(--gold-hover); }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: var(--bg-color);
+            border-left: 4px solid var(--gold);
+            color: #fff;
+            font-size: 16px;
+            border-radius: 4px;
+        }
+        .site-footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #000;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .wallet-badge {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--gold);
+            background: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            font-family: monospace;
+            font-size: 15px;
+            letter-spacing: 1.5px;
+            user-select: all;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <h1 class="logo">NOVABUILD</h1>
+            <p class="tagline">Precision Architecture & Luxury Engineering Portfolio</p>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        
+        <section class="section">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="portfolio-grid">
+                
+                <article class="portfolio-card">
+                    <div class="card-visual-box">
+                        <span class="project-badge">PROJECT 01</span>
+                        <h3>Modern Villa Design</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>High-end residential architectural blueprint and 3D luxury modeling for modern estates.</p>
+                    </div>
+                </article>
+
+                <article class="portfolio-card">
+                    <div class="card-visual-box">
+                        <span class="project-badge">PROJECT 02</span>
+                        <h3>Structural Concept Plan</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Precision engineering, layout optimization and advanced structural blueprinting.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Instant Project Estimator</h2>
+            <div class="estimator-box">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="service">Service Type</label>
+                        <input type="text" id="service" placeholder="e.g., Luxury Villa Architecture" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">Total Area (m²)</label>
+                        <input type="number" id="area" placeholder="e.g., 250" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Project Specifications</label>
+                        <textarea id="notes" placeholder="Enter details or special requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Calculate Estimate</button>
+                </form>
+                <div id="result" class="result-box" style="display:none;"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Official Company Escrow Wallet (USDT - TRC20):</p>
+        <div class="wallet-badge">GAPGPTMASKTOKEN3sta9u4w6bwX0X</div>
+    </footer>
+
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const area = parseFloat(document.getElementById('area').value) || 0;
+            const fee = area * 15;
+            const resultBox = document.getElementById('result');
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `Estimated Total Fee: <strong style="color: var(--gold);">${fee.toLocaleString()} USDT (TRC20)</strong>`;
+        });
+    </script>
+</body>
+</html>
