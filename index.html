@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBuild | Luxury Architecture & Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header (Black & Gold Navbar) -->
+    <header class="navbar">
+        <div class="nav-content">
+            <h1>NOVABUILD</h1>
+            <p>Precision Architecture & Luxury Engineering</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        
+        <!-- Portfolio / Projects Section -->
+        <section class="section">
+            <h2>Featured Projects</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <img src="assets/images/modern-house.webp" alt="Modern House">
+                    <div class="card-info">
+                        <h3>Modern Villa Design</h3>
+                        <p>High-end residential architectural blueprint.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <img src="assets/images/concept-plan-01.webp" alt="Concept Plan">
+                    <div class="card-info">
+                        <h3>Structural Concept Plan</h3>
+                        <p>Precision engineering and layout optimization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Estimator Section -->
+        <section class="section">
+            <h2>Instant Project Estimator</h2>
+            <form id="orderForm" class="estimator-form">
+                <input type="text" id="service" placeholder="Service Type (e.g., Villa Plan)" required>
+                <input type="number" id="area" placeholder="Total Area (m²)" required>
+                <textarea id="notes" placeholder="Project Specifications & Notes"></textarea>
+                <button type="submit">Calculate Estimate</button>
+            </form>
+            <div id="result" class="result-box" style="display:none;"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer with USDT Wallet -->
+    <footer class="footer">
+        <p>Official Company Escrow Wallet (USDT TRC20):</p>
+        <code>GAPGPTMASKTOKEN3sta9u4w6bwX0X</code>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
