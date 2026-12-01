@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novabuild | استودیو مهندسی معماری، نقشه‌کشی و رندرهای ۳بعدی</title>
+    <style>
+        :root {
+            --bg: #0b0d10;
+            --card-bg: #14171d;
+            --card-inner: #1a1e26;
+            --gold: #d4af37;
+            --gold-light: #fbe59c;
+            --gold-glow: rgba(212, 175, 55, 0.2);
+            --border: #262c38;
+            --text-main: #f0f3f6;
+            --text-sub: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        header {
+            background: linear-gradient(180deg, #171c24 0%, #0b0d10 100%);
+            border-bottom: 2px solid var(--gold);
+            padding: 32px 16px;
+            text-align: center;
+        }
+
+        .brand {
+            font-size: 2.3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--gold);
+        }
+
+        .tagline {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 24px 16px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 40px 0 18px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--gold);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        /* گرید نقشه‌ها و نمونه کارها */
+        .blueprints-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .plan-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 25px var(--gold-glow);
+        }
+
+        .plan-preview {
+            width: 100%;
+            height: 220px;
+            background: #06080a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .plan-preview svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .card-info {
+            padding: 16px;
+        }
+
+        .card-info h3 {
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .card-info p {
+            color: var(--text-sub);
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+        }
+
+        .btn-inspect {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            width: 100%;
+            text-align: center;
+        }
+
+        .plan-card:hover .btn-inspect {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* مودال پاپ‌آپ باز شدن نقشه و جزئیات */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #14171d;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            max-width: 850px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 24px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            font-size: 1.8rem;
+            color: var(--text-sub);
+            cursor: pointer;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+        }
+
+        .modal-preview-big {
+            width: 100%;
+            height: 320px;
+            background: #06080a;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin: 16px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-preview-big svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            font-size: 0.9rem;
+        }
+
+        .spec-table th, .spec-table td {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            text-align: right;
+        }
+
+        .spec-table th {
+            background: var(--card-inner);
+            color: var(--gold);
+        }
+
+        .spec-table td {
+            color: var(--text-main);
+        }
+
+        /* محاسبه‌گر قیمت */
+        .calc-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--gold);
+        }
+
+        .calc-result {
+            grid-column: 1 / -1;
+            background: #1e1a0b;
+            border: 2px dashed var(--gold);
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .price-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        /* دکمه‌های تماس */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        .btn-chat {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .btn-tg { background: #229ED9; }
+        .btn-wa { background: #25D366; }
+
+        /* ولت */
+        .wallet-panel {
+            background: var(--card-inner);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .wallet-key {
+            background: #080a0d;
+            border: 1px solid #333;
+            color: var(--gold-light);
+            font-family: monospace;
+            padding: 12px;
+            border-radius: 6px;
+            word-break: break-all;
+            margin: 10px 0;
+            font-size: 0.92rem;
+        }
+
+        .btn-copy {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            font-weight: 700;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">NOVABUILD</div>
+        <div class="tagline">استودیو بین‌المللی طراحی معماری مدرن، نقشه‌کشی، سازه و رندرهای ۳بعدی</div>
+    </header>
+
+    <div class="container">
+
+        <!-- بخش آلبوم نقشه‌ها با قابلیت کلیک و مشاهده مشخصات -->
+        <div class="section-header">📁 گالری نقشه‌ها و آلبوم مدارک فنی (کلیک کنید تا باز شود)</div>
+        <p style="color: var(--text-sub); margin-bottom: 20px; font-size: 0.9rem;">
+            روی هر یک از نقشه‌های زیر کلیک کنید تا پرونده، ابعاد، تحلیل سازه و متراژ دقیق فضاها باز شود:
+        </p>
+
+        <div class="blueprints-grid">
+
+            <!-- کارت ۱: پلان تفکیکی فضاها -->
+            <div class="plan-card" onclick="openModal('plan1')">
+                <div class="plan-preview">
+                    <span class="plan-badge">پلان معماری</span>
+                    <svg viewBox="0 0 400 240">
+                        <rect width="400" height="240" fill="#070a0e"/>
+                        <rect x="50" y="30" width="300" height="180" fill="#12161f" stroke="#d4af37" stroke-width="2"/>
+                        <rect x="50" y="30" width="300" height="50" fill="#1b2a20" stroke="#335c3d"/>
+                        <line x1="50" y1="130" x2="350" y2="130" stroke="#4a5568" stroke-width="1.5"/>
+                        <line x1="200" y1="130" x2="200" y2="210" stroke="#4a5568" stroke-width="1.5"/>
+                        <line x1="120" y1="130" x2="120" y2="210" stroke="#4a5568" stroke-width="1.5"/>
+                        <text x="200" y="60" fill="#68d391" font-size="11" text-anchor="middle">حیاط و لنداسکیپ (۱۰×۵)</text>
+                        <text x="200" y="110" fill="#fff" font-size="12" text-anchor="middle">سالن نشیمن و آشپزخانه</text>
+                        <text x="275" y="175" fill="#ccc" font-size="11" text-anchor="middle">اتاق مستر</text>
+                        <text x="160" y="175" fill="#ccc" font-size="10" text-anchor="middle">اتاق ۲</text>
+                        <text x="85" y="175" fill="#ccc" font-size="9" text-anchor="middle">حمام و توالت</text>
+                    </svg>
+                </div>
+                <div class="card-info">
+                    <h3>۱. پلان معماری و تفکیک فضاها</h3>
+                    <p>پلان دوبعدی زمین ۱۰×۲۰، سالن دلباز، دو خواب و سرویس‌ها.</p>
+                    <div class="btn-inspect">مشاهده جزئیات کامل و ابعاد 🔍</div>
+                </div>
+            </div>
+
+            <!-- کارت ۲: پلان ستون‌گذاری و آکس‌بندی -->
+            <div class="plan-card" onclick="openModal('plan2')">
+                <div class="plan-preview">
+                    <span class="plan-badge">نقشه ستون‌ها</span>
+                    <svg viewBox="0 0 400 240">
+                        <rect width="400" height="240" fill="#070a0e"/>
+                        <rect x="50" y="40" width="300" height="160" fill="none" stroke="#666" stroke-dasharray="3"/>
+                        <g stroke="#2d3748" stroke-width="1">
+                            <line x1="50" y1="90" x2="350" y2="90"/>
+                            <line x1="50" y1="150" x2="350" y2="150"/>
+                            <line x1="150" y1="40" x2="150" y2="200"/>
+                            <line x1="250" y1="40" x2="250" y2="200"/>
+                        </g>
+                        <!-- ۱۲ ستون طلایی -->
+                        <g fill="#d4af37">
+                            <rect x="46" y="36" width="8" height="8"/><rect x="146" y="36" width="8" height="8"/><rect x="246" y="36" width="8" height="8"/><rect x="346" y="36" width="8" height="8"/>
+                            <rect x="46" y="86" width="8" height="8"/><rect x="146" y="86" width="8" height="8"/><rect x="246" y="86" width="8" height="8"/><rect x="346" y="86" width="8" height="8"/>
+                            <rect x="46" y="146" width="8" height="8"/><rect x="146" y="146" width="8" height="8"/><rect x="246" y="146" width="8" height="8"/><rect x="346" y="146" width="8" height="8"/>
+                            <rect x="46" y="196" width="8" height="8"/><rect x="146" y="196" width="8" height="8"/><rect x="246" y="196" width="8" height="8"/><rect x="346" y="196" width="8" height="8"/>
+                        </g>
+                        <text x="200" y="25" fill="#d4af37" font-size="11" text-anchor="middle">شبکه آکس‌بندی و ۱۲ ستون استاندارد</text>
+                    </svg>
+                </div>
+                <div class="card-info">
+                    <h3>۲. نقشه ستون‌گذاری و سازه</h3>
+                    <p>جانمایی ستون‌های بتنی ۴۰×۴۰ در آکس‌های ۵ متری و فونداسیون.</p>
+                    <div class="btn-inspect">مشاهده فواصل و محاسبات بار 🔍</div>
+                </div>
+            </div>
+
+            <!-- کارت ۳: مدلسازی سه‌بعدی ایزومتریک -->
+            <div class="plan-card" onclick="openModal('plan3')">
+                <div class="plan-preview">
+                    <span class="plan-badge">رندر ۳بعدی</span>
+                    <svg viewBox="0 0 400 240">
+                        <rect width="400" height="240" fill="#070a0e"/>
+                        <polygon points="200,30 360,110 200,210 40,110" fill="#181c22" stroke="#d4af37" stroke-width="1.5"/>
+                        <polygon points="200,110 340,110 270,180 200,150" fill="#2d4a30"/>
+                        <!-- ویلای سه بعدی -->
+                        <polygon points="120,70 240,70 240,140 120,140" fill="#252a32" stroke="#444"/>
+                        <polygon points="110,65 245,65 275,90 140,90" fill="#323842" stroke="#d4af37" stroke-width="1.5"/>
+                        <rect x="135" y="95" width="45" height="40" fill="#ffeaa7" opacity="0.8"/>
+                        <rect x="190" y="95" width="40" height="40" fill="#ffeaa7" opacity="0.8"/>
+                    </svg>
+                </div>
+                <div class="card-info">
+                    <h3>۳. رندر سه‌بعدی و فضای سبز</h3>
+                    <p>دید ایزومتریک نما، پنجره‌های قدی، محوطه استخر، آلاچیق و باغچه.</p>
+                    <div class="btn-inspect">مشاهده دیدهای رندر و نورپردازی 🔍</div>
+                </div>
+            </div>
+
+            <!-- کارت ۴: برش ارتفاعی و نما -->
+            <div class="plan-card" onclick="openModal('plan4')">
+                <div class="plan-preview">
+                    <span class="plan-badge">مقطع و نما</span>
+                    <svg viewBox="0 0 400 240">
+                        <rect width="400" height="240" fill="#070a0e"/>
+                        <!-- خط زمین -->
+                        <line x1="30" y1="180" x2="370" y2="180" stroke="#718096" stroke-width="2"/>
+                        <!-- سازه مسکونی -->
+                        <rect x="80" 
