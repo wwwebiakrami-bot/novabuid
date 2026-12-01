@@ -1,5 +1,117 @@
 <!DOCTYPE html>
+<html lang="fa" dir="rtl"><!DOCTYPE html>
 <html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نوساخت | Novabuild</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, sans-serif; }
+        body { background: #f4f3ef; color: #222; padding-bottom: 80px; }
+        header { background: #f5dc9e; padding: 15px; text-align: center; border-bottom: 2px solid #deb858; }
+        .logo-title { font-size: 1.4rem; font-weight: bold; color: #332305; }
+        .logo-sub { font-size: 0.8rem; color: #6b4d12; margin-top: 4px; }
+        .container { max-width: 550px; margin: auto; padding: 15px; }
+        .title { text-align: center; margin: 15px 0; font-size: 1.2rem; font-weight: bold; }
+        
+        .card { background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid #ddd; }
+        .card-img { width: 100%; height: 240px; object-fit: cover; display: block; background: #e0e0e0; }
+        .card-header-badge { position: relative; }
+        .badge { position: absolute; bottom: 10px; right: 10px; background: #8b1828; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+        .badge-id { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; direction: ltr; }
+        
+        .specs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid #eee; text-align: center; }
+        .spec-item { padding: 10px 4px; border-left: 1px solid #eee; }
+        .spec-item:last-child { border-left: none; }
+        .spec-num { font-size: 1.1rem; font-weight: bold; color: #111; }
+        .spec-lbl { font-size: 0.7rem; color: #666; }
+
+        .price-box { padding: 12px; background: #fbfbf8; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; font-weight: bold; font-size: 0.9rem; }
+        .price-tag { color: #8b1828; }
+        
+        .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+        .btn { text-decoration: none; padding: 10px; text-align: center; border-radius: 8px; color: #fff; font-weight: bold; font-size: 0.85rem; }
+        .btn-tg { background: #229ED9; }
+        .btn-wa { background: #25D366; }
+
+        .wallet-box { background: #fff; border: 2px dashed #b37e28; border-radius: 10px; padding: 15px; text-align: center; margin-top: 20px; }
+        .wallet-text { font-family: monospace; background: #f0eee6; padding: 8px; border-radius: 6px; font-size: 0.8rem; margin: 10px 0; word-break: break-all; }
+        .copy-btn { background: #b37e28; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-title">نوساخت (NOVABUILD)</div>
+        <div class="logo-sub">طراحی، مهندسی و نقشه‌های ویلایی بین‌المللی</div>
+    </header>
+
+    <div class="container">
+        <div class="title">پروژه‌های مدرن ویلایی</div>
+
+        <!-- ویلا 223 -->
+        <div class="card">
+            <div class="card-header-badge">
+                <img class="card-img" src="https://picsum.photos/id/1067/800/500" alt="Villa 223">
+                <span class="badge">پروژه لوکس</span>
+                <span class="badge-id">ویلا-۲۲۳</span>
+            </div>
+            <div class="specs">
+                <div class="spec-item"><div class="spec-num">۲</div><div class="spec-lbl">طبقه</div></div>
+                <div class="spec-item"><div class="spec-num">۳</div><div class="spec-lbl">خواب</div></div>
+                <div class="spec-item"><div class="spec-num">۳</div><div class="spec-lbl">سرویس</div></div>
+                <div class="spec-item"><div class="spec-num">۲۸۹</div><div class="spec-lbl">متراژ</div></div>
+            </div>
+            <div class="price-box">
+                <span class="price-tag">۵۲۰ تتر / ۵۲ میلیون تومان</span>
+                <span>ابعاد: ۱۶.۵ × ۱۶ متر</span>
+            </div>
+            <div class="actions">
+                <a href="https://t.me/Ebi_one" target="_blank" class="btn btn-tg">سفارش در تلگرام</a>
+                <a href="https://wa.me/novabuildworld" target="_blank" class="btn btn-wa">سفارش در واتساپ</a>
+            </div>
+        </div>
+
+        <!-- ویلا 207 -->
+        <div class="card">
+            <div class="card-header-badge">
+                <img class="card-img" src="https://picsum.photos/id/1076/800/500" alt="Villa 207">
+                <span class="badge">طراحی مدرن</span>
+                <span class="badge-id">ویلا-۲۰۷</span>
+            </div>
+            <div class="specs">
+                <div class="spec-item"><div class="spec-num">۲</div><div class="spec-lbl">طبقه</div></div>
+                <div class="spec-item"><div class="spec-num">۳</div><div class="spec-lbl">خواب</div></div>
+                <div class="spec-item"><div class="spec-num">۲</div><div class="spec-lbl">سرویس</div></div>
+                <div class="spec-item"><div class="spec-num">۲۳۴</div><div class="spec-lbl">متراژ</div></div>
+            </div>
+            <div class="price-box">
+                <span class="price-tag">۴۵۰ تتر / ۴۵ میلیون تومان</span>
+                <span>ابعاد: ۱۲.۱ × ۷.۳ متر</span>
+            </div>
+            <div class="actions">
+                <a href="https://t.me/Ebi_one" target="_blank" class="btn btn-tg">سفارش در تلگرام</a>
+                <a href="https://wa.me/novabuildworld" target="_blank" class="btn btn-wa">سفارش در واتساپ</a>
+            </div>
+        </div>
+
+        <!-- ولت -->
+        <div class="wallet-box">
+            <div style="font-weight: bold; color: #8a6218;">کیف پول دریافت (USDT - TRC20)</div>
+            <div class="wallet-text" id="wAddr">GAPGPTMASKTOKEN3sta9u4w6bwX0X</div>
+            <button class="copy-btn" onclick="copyW()">کپی آدرس تتر</button>
+        </div>
+    </div>
+
+    <script>
+        function copyW() {
+            navigator.clipboard.writeText(document.getElementById('wAddr').innerText.trim());
+            alert('آدرس کیف پول کپی شد');
+        }
+    </script>
+</body>
+</html>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
