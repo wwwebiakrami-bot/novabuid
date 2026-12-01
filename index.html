@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaStore | Digital Architecture, AI Logos & Art</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#3b82f6',
+            darkbg: '#0b1329',
+            cardbg: '#15203b'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl font-black tracking-wider text-blue-500">NOVA<span class="text-white">STORE</span></span>
+      </div>
+      <div class="flex items-center gap-4 text-sm font-medium">
+        <a href="#products" class="hover:text-blue-400 transition hidden sm:inline">Products</a>
+        <a href="#video-showcase" class="hover:text-blue-400 transition hidden sm:inline">Showcase</a>
+        <a href="https://t.me/Ebi_one" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl transition flex items-center gap-2 text-xs font-semibold">
+          <i class="fab fa-telegram"></i> Telegram Support
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="py-12 md:py-16 px-4 text-center max-w-4xl mx-auto">
+    <span class="text-xs uppercase tracking-widest font-bold px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-full border border-emerald-500/20">Instant Crypto Delivery (USDT)</span>
+    <h1 class="text-4xl md:text-6xl font-extrabold mt-6 leading-tight">
+      Global Architecture CAD, <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">AI Logos & Digital Art Assets</span>
+    </h1>
+    <p class="mt-4 text-slate-400 text-sm md:text-base max-w-2xl mx-auto">
+      Instant worldwide download. High-end modern villa blueprints, automotive concept branding kits, and collector-grade caricature artworks.
+    </p>
+  </section>
+
+  <!-- Showcase Video Section -->
+  <section id="video-showcase" class="max-w-4xl mx-auto px-4 mb-14">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+      <h2 class="text-base font-bold text-slate-200 mb-3 flex items-center gap-2">
+        <i class="fas fa-play-circle text-blue-400"></i> Video Showcase & Project Walkthrough
+      </h2>
+      <div class="relative w-full rounded-xl overflow-hidden bg-black aspect-video flex items-center justify-center border border-slate-800">
+        <video controls poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover">
+          <!-- Fallback direct sample video -->
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="max-w-6xl mx-auto px-4 mb-20">
+    <div class="flex items-center justify-between mb-8 border-b border-slate-800 pb-4">
+      <div>
+        <h2 class="text-2xl font-bold">Digital Bundles</h2>
+        <p class="text-xs text-slate-400 mt-1">Select a pack and complete payment via USDT wallet</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Product 1: Villa Architecture -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between hover:border-slate-700 transition">
+        <div>
+          <div class="h-48 bg-slate-800 relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" alt="Modern Villa 3D Bundle" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            <span class="absolute top-3 right-3 bg-black/70 backdrop-blur text-xs px-2.5 py-1 rounded-md border border-slate-700 font-semibold text-blue-400">Architecture</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold">Luxury Modern Villa CAD & 3D Pack</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Full architectural DWG/CAD blueprints, Revit/BIM files, and 8K ultra-realistic interior & exterior 3D render bundle.</p>
+          </div>
+        </div>
+        <div class="p-5 pt-0 border-t border-slate-800/80 mt-4 flex items-center justify-between">
+          <div>
+            <span class="text-2xl font-black text-white">49</span>
+            <span class="text-xs font-semibold text-emerald-400 ml-1">USDT</span>
+          </div>
+          <button onclick="openModal('Luxury Modern Villa CAD & 3D Pack', 49)" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-blue-600/30">
+            Buy with USDT
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 2: AI Automotive Logos -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between hover:border-slate-700 transition">
+        <div>
+          <div class="h-48 bg-slate-800 relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80" alt="Automotive Vector Logos" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            <span class="absolute top-3 right-3 bg-black/70 backdrop-blur text-xs px-2.5 py-1 rounded-md border border-slate-700 font-semibold text-indigo-400">AI Branding</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold">Smart Automotive AI Logo Collection</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Pack of 50 luxury automotive emblem designs, AI-generated vectors, SVG, EPS, and transparent PNG master files with commercial license.</p>
+          </div>
+        </div>
+        <div class="p-5 pt-0 border-t border-slate-800/80 mt-4 flex items-center justify-between">
+          <div>
+            <span class="text-2xl font-black text-white">29</span>
+            <span class="text-xs font-semibold text-emerald-400 ml-1">USDT</span>
+          </div>
+          <button onclick="openModal('Smart Automotive AI Logo Collection', 29)" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-blue-600/30">
+            Buy with USDT
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 3: Caricature & Art Collection -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between hover:border-slate-700 transition">
+        <div>
+          <div class="h-48 bg-slate-800 relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80" alt="Caricature Art Collection" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+            <span class="absolute top-3 right-3 bg-black/70 backdrop-blur text-xs px-2.5 py-1 rounded-md border border-slate-700 font-semibold text-purple-400">Digital Art</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold">Premium Digital Caricature & Art Pack</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Unique high-resolution character illustrations, caricature master templates, and digital painting source bundles.</p>
+          </div>
+        </div>
+        <div class="p-5 pt-0 border-t border-slate-800/80 mt-4 flex items-center justify-between">
+          <div>
+            <span class="text-2xl font-black text-white">19</span>
+            <span class="text-xs font-semibold text-emerald-400 ml-1">USDT</span>
+          </div>
+          <button onclick="openModal('Premium Digital Caricature & Art Pack', 19)" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-blue-600/30">
+            Buy with USDT
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- USDT Modal -->
+  <div id="paymentModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+      <h3 class="text-xl font-bold text-white mb-1">USDT Checkout</h3>
+      <p id="modalItemTitle" class="text-xs text-slate-400 mb-4"></p>
+
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 mb-4">
+        <div class="flex justify-between items-center text-xs mb-3">
+          <span class="text-slate-400">Network: <strong class="text-emerald-400">TRC20 / BEP20</strong></span>
+          <span id="modalAmount" class="text-lg font-black text-emerald-400"></span>
+        </div>
+        <label class="text-[11px] text-slate-400 block mb-1">USDT Deposit Address:</label>
+        <div class="flex items-center gap-2">
+          <input id="walletInput" type="text" readonly value="TLW7x...YOUR_USDT_BITPIN_ADDRESS" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 select-all font-mono">
+          <button onclick="copyWallet()" class="bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-lg text-xs font-medium border border-slate-600 transition">Copy</button>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-400 space-y-1.5 mb-5 bg-blue-500/10 border border-blue-500/20 p-3 rounded-lg">
+        <p class="text-blue-300 font-medium">Payment Instructions:</p>
+        <p>1. Transfer the exact amount via your crypto wallet or exchange.</p>
+        <p>2. Tap the button below to send your TXID or receipt screenshot on Telegram.</p>
+      </div>
+
+      <a id="telegramVerifyBtn" href="https://t.me/Ebi_one" target="_blank" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold flex items-center justify-center gap-2 text-sm transition shadow-lg shadow-emerald-600/20">
+        <i class="fab fa-telegram-plane"></i> Confirm Order on Telegram
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500 bg-slate-900/50">
+    <p>© 2026 NovaStore. Worldwide Architecture & AI Digital Products.</p>
+  </footer>
+
+  <script>
+    function openModal(title, price) {
+      document.getElementById('modalItemTitle').innerText = title;
+      document.getElementById('modalAmount').innerText = price + ' USDT';
+      document.getElementById('paymentModal').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('paymentModal').classList.add('hidden');
+    }
+    function copyWallet() {
+      const input = document.getElementById('walletInput');
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      alert('Wallet address copied!');
+    }
+  </script>
+</body>
+</html>
