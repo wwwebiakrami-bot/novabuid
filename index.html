@@ -1,4 +1,508 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novabuild | نوابویلد - جدیدترین نقشه‌های مهندسی و ویلا</title>
+    <style>
+        :root {
+            --bg: #f5f4ef;
+            --top-banner: #f8dfa5;
+            --card-bg: #ffffff;
+            --border: #e2dec9;
+            --text-dark: #222222;
+            --text-sub: #666666;
+            --gold: #b37e28;
+            --tag-red: #8b1828;
+            --blue-tg: #229ED9;
+            --green-wa: #25D366;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, 'Vazirmatn', sans-serif; }
+        body { background: var(--bg); color: var(--text-dark); padding-bottom: 90px; }
+
+        header {
+            background: linear-gradient(180deg, #fcebc2 0%, #f6d895 100%);
+            border-bottom: 1px solid #e0c57c;
+            padding: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 600px;
+            margin: auto;
+        }
+        .logo-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #2b2210;
+        }
+        .logo-sub {
+            font-size: 0.72rem;
+            color: #74551d;
+        }
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: #533e14;
+            font-weight: bold;
+        }
+        .nav-links a { text-decoration: none; color: inherit; }
+
+        .section-header {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #242424;
+            margin: 22px 0 16px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 0 12px;
+        }
+
+        .villa-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+        }
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: #253342;
+            overflow: hidden;
+        }
+        .image-container svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .badge-red {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: var(--tag-red);
+            color: #fff;
+            padding: 5px 12px;
+            font-size: 0.78rem;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 2;
+        }
+        .badge-code {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.75);
+            color: #fff;
+            padding: 5px 12px;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            font-weight: bold;
+            direction: ltr;
+            z-index: 2;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+        .info-cell {
+            padding: 10px 4px;
+            border-left: 1px solid var(--border);
+        }
+        .info-cell:last-child { border-left: none; }
+        .info-val { font-size: 1.15rem; font-weight: bold; color: #111; }
+        .info-lbl { font-size: 0.72rem; color: var(--text-sub); margin-top: 2px; }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            background: #faf9f5;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .price-val {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #8b1828;
+        }
+        .dim-val {
+            font-size: 0.82rem;
+            color: #444;
+            font-weight: bold;
+            direction: ltr;
+        }
+
+        .card-actions {
+            padding: 12px 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn-chat {
+            padding: 11px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.82rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-tg { background: var(--blue-tg); }
+        .btn-wa { background: var(--green-wa); }
+
+        details {
+            border-top: 1px solid var(--border);
+            background: #fffdfa;
+        }
+        summary {
+            padding: 11px 14px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--gold);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: "مشاهده پلان و فایل ▾";
+            font-size: 0.75rem;
+            color: #666;
+        }
+        details[open] summary::after { content: "بستن فایل ▴"; }
+        .details-body {
+            padding: 12px 14px;
+            font-size: 0.82rem;
+            color: #444;
+            line-height: 1.9;
+            background: #fbfaf7;
+            border-top: 1px dashed var(--border);
+        }
+
+        .wallet-card {
+            background: #ffffff;
+            border: 2px dashed var(--gold);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .wallet-addr {
+            font-family: monospace;
+            background: #f4f3ed;
+            padding: 9px;
+            border: 1px solid #d5ceb8;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin: 8px 0;
+            word-break: break-all;
+            direction: ltr;
+        }
+        .btn-copy {
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: #f7dfa5;
+            border-top: 2px solid #dfc382;
+            display: flex;
+            justify-content: space-around;
+            padding: 9px 0;
+            z-index: 9999;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+        }
+        .nav-btn {
+            text-decoration: none;
+            color: #3f2f11;
+            font-size: 0.74rem;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        .nav-btn svg { width: 20px; height: 20px; fill: #3f2f11; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-top">
+            <div>
+                <div class="logo-title">نوساخت (NOVABUILD)</div>
+                <div class="logo-sub">معماری و ساخت‌وساز مدرن مهندسی</div>
+            </div>
+            <div class="nav-links">
+                <a href="https://t.me/Ebi_one">مشاوره</a>
+                <span>|</span>
+                <a href="#wallet">کیف پول</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="section-header">جدیدترین نقشه‌های ویلا</div>
+
+        <!-- کارت پروژه ۱ -->
+        <div class="villa-card">
+            <div class="image-container">
+                <!-- تصویر مستقیم و رندر مهندسی ویلای سفید استخردار درون‌کدی -->
+                <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#4a90e2"/>
+                            <stop offset="60%" stop-color="#87ceeb"/>
+                            <stop offset="100%" stop-color="#e0f2fe"/>
+                        </linearGradient>
+                        <linearGradient id="poolGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00b4d8"/>
+                            <stop offset="100%" stop-color="#0077b6"/>
+                        </linearGradient>
+                        <linearGradient id="wallWhite" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#fdfdfd"/>
+                            <stop offset="100%" stop-color="#e2e8f0"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- آسمان -->
+                    <rect width="800" height="500" fill="url(#sky1)"/>
+                    <ellipse cx="650" cy="80" rx="90" ry="25" fill="#ffffff" opacity="0.6"/>
+                    <ellipse cx="200" cy="110" rx="120" ry="30" fill="#ffffff" opacity="0.5"/>
+                    <!-- زمین و حیاط -->
+                    <rect y="320" width="800" height="180" fill="#e2d9cc"/>
+                    <!-- استخر لوکس -->
+                    <polygon points="50,370 450,370 520,490 20,490" fill="url(#poolGrad)"/>
+                    <polygon points="40,365 460,365 450,370 50,370" fill="#cbd5e1"/>
+                    <!-- بدنه ساختمان ویلا دوبلکس سفید -->
+                    <rect x="220" y="140" width="480" height="200" fill="url(#wallWhite)" rx="4"/>
+                    <!-- طبقه دوم و تراس شیشه‌ای -->
+                    <rect x="340" y="70" width="320" height="130" fill="#ffffff" rx="4"/>
+                    <rect x="360" y="85" width="130" height="85" fill="#1e293b"/>
+                    <rect x="365" y="90" width="120" height="75" fill="#60a5fa" opacity="0.6"/>
+                    <rect x="320" y="160" width="350" height="30" fill="#93c5fd" opacity="0.4" stroke="#64748b" stroke-width="2"/>
+                    <!-- پنجره‌های قدی طبقه همکف -->
+                    <rect x="250" y="210" width="160" height="120" fill="#0f172a"/>
+                    <rect x="255" y="215" width="70" height="110" fill="#38bdf8" opacity="0.5"/>
+                    <rect x="335" y="215" width="70" height="110" fill="#38bdf8" opacity="0.5"/>
+                    <rect x="450" y="210" width="220" height="120" fill="#1e293b"/>
+                    <rect x="460" y="220" width="200" height="100" fill="#fbbf24" opacity="0.75"/>
+                    <!-- آبنمای استیل کنار استخر -->
+                    <path d="M 120 450 Q 90 350 160 380 Q 130 380 135 450" fill="#94a3b8"/>
+                    <!-- متن و برچسب روی عکس -->
+                    <text x="760" y="45" font-family="sans-serif" font-weight="900" font-size="22" fill="#ffffff" text-anchor="end" opacity="0.9">VILLA 223 • LUXURY POOL DESIGN</text>
+                </svg>
+                <span class="badge-red">اختصاصی نوابویلد</span>
+                <span class="badge-code">ویلا-۲۲۳ :شناسه پروژه</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-cell">
+                    <div class="info-val">۲</div>
+                    <div class="info-lbl">طبقه</div>
+                </div>
+                <div class="info-cell">
+                    <div class="info-val">۳</div>
+                    <div class="info-lbl">اتاق خواب</div>
+                </div>
+                <div class="info-cell">
+                    <div class="info-val">۳</div>
+                    <div class="info-lbl">حمام</div>
+                </div>
+                <div class="info-cell">
+                    <div class="info-val">۲۸۹</div>
+                    <div class="info-lbl">متراژ (متر)</div>
+                </div>
+            </div>
+
+            <div class="price-row">
+                <div class="price-val">۵۲۰ تتر / ۵۲,۰۰۰,۰۰۰ تومان</div>
+                <div class="dim-val">طرح پلان: ۱۶.۵ × ۱۶ متر ⟵ بر ۱۴</div>
+            </div>
+
+            <details>
+                <summary>📁 باز کردن پوشه فایل و مشخصات مهندسی</summary>
+                <div class="details-body">
+                    <strong>مشخصات اجرایی و فایل‌ها:</strong><br>
+                    • سازه: اسکلت بتن آرمه مهندسی با مقاومت زلزله تا ۸ ریشتر<br>
+                    • فضاسازی: استخر روباز، محوطه سنگ‌فرش، تراس اختصاصی مستر و روف‌گاردن<br>
+                    • فایل‌های دانلودی: نقشه‌های کامل فاز ۱ و فاز ۲ به همراه فایل سه‌بعدی و لیست متریال
+                </div>
+            </details>
+
+            <div class="card-actions">
+                <a href="https://t.me/Ebi_one?text=سلام،%20درخواست%20مشاوره%20و%20خرید%20پروژه%20villa-223%20را%20دارم." target="_blank" class="btn-chat btn-tg">
+                    پیام در تلگرام (Ebi_one@)
+                </a>
+                <a href="https://wa.me/novabuildworld?text=سلام،%20اطلاعات%20نقشه%20villa-223%20را%20میخواستم." target="_blank" class="btn-chat btn-wa">
+                    پیام در واتساپ
+                </a>
+            </div>
+        </div>
+
+        <!-- کارت پروژه ۲ -->
+        <div class="villa-card">
+            <div class="image-container">
+                <!-- تصویر مستقیم و رندر مهندسی ویلای مدرن چوبی شب درون‌کدی -->
+                <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0b1329"/>
+                            <stop offset="60%" stop-color="#1c2541"/>
+                            <stop offset="100%" stop-color="#3a506b"/>
+                        </linearGradient>
+                        <linearGradient id="warmLight" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#fef08a"/>
+                            <stop offset="100%" stop-color="#f59e0b"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- آسمان شب -->
+                    <rect width="800" height="500" fill="url(#nightSky)"/>
+                    <circle cx="680" cy="90" r="30" fill="#fef9c3" opacity="0.8"/>
+                    <!-- چمنزار و حیاط شبانه -->
+                    <rect y="330" width="800" height="170" fill="#14281d"/>
+                    <!-- درخت حیاط -->
+                    <path d="M 280 430 Q 320 250 290 120 Q 340 180 370 120" stroke="#78716c" stroke-width="26" fill="none" stroke-linecap="round"/>
+                    <circle cx="280" cy="110" r="70" fill="#1e3a1e" opacity="0.75"/>
+                    <circle cx="370" cy="120" r="60" fill="#14532d" opacity="0.75"/>
+                    <!-- ویلای مدرن نمای چوبی و پنجره‌های نورانی -->
+                    <rect x="80" y="240" width="240" height="150" fill="#78350f" rx="3"/>
+                    <line x1="100" y1="240" x2="100" y2="390" stroke="#451a03" stroke-width="4"/>
+                    <line x1="130" y1="240" x2="130" y2="390" stroke="#451a03" stroke-width="4"/>
+                    <line x1="160" y1="240" x2="160" y2="390" stroke="#451a03" stroke-width="4"/>
+                    <rect x="180" y="290" width="100" height="40" fill="url(#warmLight)" rx="2"/>
+                    <!-- ساختمان اصلی دوبلکس -->
+                    <rect x="200" y="110" width="310" height="140" fill="#1e293b" rx="4"/>
+                    <!-- لوورهای مدرن عمودی -->
+                    <line x1="250" y1="120" x2="250" y2="240" stroke="#e2e8f0" stroke-width="6"/>
+                    <line x1="280" y1="120" x2="280" y2="240" stroke="#e2e8f0" stroke-width="6"/>
+                    <line x1="310" y1="120" x2="310" y2="240" stroke="#e2e8f0" stroke-width="6"/>
+                    <line x1="340" y1="120" x2="340" y2="240" stroke="#e2e8f0" stroke-width="6"/>
+                    <!-- سالن همکف پرنور شیشه‌ای -->
+                    <rect x="360" y="210" width="370" height="150" fill="#451a03" rx="3"/>
+                    <rect x="390" y="235" width="320" height="115" fill="url(#warmLight)" opacity="0.95" rx="3"/>
+                    <text x="760" y="45" font-family="sans-serif" font-weight="900" font-size="22" fill="#ffffff" text-anchor="end" opacity="0.9">VILLA 207 • TIMBER MODERN FACADE</text>
+                </svg>
+                <span class="badge-red">مدرن نوابویلد</span>
+                <span class="badge-code">ویلا-۲۰۷ :شناسه پروژه</span>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-cell">
+                    <div class="info-val">۲</div>
+                    <div class="info-lbl">طبقه</div>
+                </div>
+                <div class="info-cell">
+                    <div class="info-val">۳</div>
+                    <div class="info-lbl">اتاق خواب</div>
+                </div>
+                <div class="info-cell">
+                    <div class="info-val">۲</div>
+                    <div class="info-lbl">حمام</div>
+                </div>
+                <div class="info-cell">
+                    <div class="info-val">۲۳۴</div>
+                    <div class="info-lbl">متراژ (متر)</div>
+                </div>
+            </div>
+
+            <div class="price-row">
+                <div class="price-val">۴۵۰ تتر / ۴۵,۰۰۰,۰۰۰ تومان</div>
+                <div class="dim-val">طرح پلان: ۱۲.۱ × ۷.۳ متر ⟵ بر ۱۰</div>
+            </div>
+
+            <details>
+                <summary>📁 باز کردن پوشه فایل و مشخصات مهندسی</summary>
+                <div class="details-body">
+                    <strong>مشخصات اجرایی و فایل‌ها:</strong><br>
+                    • معماری: طراحی لوکس مینیمال، متریال چوب ترموود و بتن و پنجره‌های قدی<br>
+                    • چیدمان: پلان باز، نورگیری بهینه از دو جهت، پاسیو داخلی و فضای باربیکیو<br>
+                    • فایل‌های دانلودی: فایل کامل اتوکد DWG + رندرهای باکیفیت روز و شب
+                </div>
+            </details>
+
+            <div class="card-actions">
+                <a href="https://t.me/Ebi_one?text=سلام،%20درخواست%20مشاوره%20و%20خرید%20پروژه%20villa-207%20را%20دارم." target="_blank" class="btn-chat btn-tg">
+                    پیام در تلگرام (Ebi_one@)
+                </a>
+                <a href="https://wa.me/novabuildworld?text=سلام،%20اطلاعات%20نقشه%20villa-207%20را%20میخواستم." target="_blank" class="btn-chat btn-wa">
+                    پیام در واتساپ
+                </a>
+            </div>
+        </div>
+
+        <!-- والت تسویه -->
+        <div class="wallet-card" id="wallet">
+            <div style="font-weight:bold; color:var(--gold); font-size:0.95rem;">آدرس رسمی و امن تراست ولت جهت پرداخت (USDT - TRC20)</div>
+            <div class="wallet-addr" id="wal">GAPGPTMASKTOKEN3sta9u4w6bwX0X</div>
+            <button class="btn-copy" onclick="copyWallet()">کپی آدرس کیف پول</button>
+            <div id="copy-msg" style="display:none; color:green; font-size:0.75rem; margin-top:6px;">✓ آدرس ولت کپی شد</div>
+        </div>
+
+    </div>
+
+    <!-- منوی پایین -->
+    <div class="bottom-nav">
+        <a href="https://t.me/Ebi_one" class="nav-btn">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            تماس و سفارش
+        </a>
+        <a href="https://wa.me/novabuildworld" class="nav-btn">
+            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            طراحی اختصاصی
+        </a>
+        <a href="#wallet" class="nav-btn">
+            <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            کیف پول
+        </a>
+        <a href="#" class="nav-btn" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">
+            <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm0-15l9.5-6 9.5 6v2H2V7z"/></svg>
+            لیست ویلاها
+        </a>
+    </div>
+
+    <script>
+        function copyWallet() {
+            const addr = document.getElementById('wal').innerText.trim();
+            navigator.clipboard.writeText(addr).then(() => {
+                const msg = document.getElementById('copy-msg');
+                msg.style.display = 'block';
+                setTimeout(() => msg.style.display = 'none', 2500);
+            });
+        }
+    </script>
+</body>
+</html>
+
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
