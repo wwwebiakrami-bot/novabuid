@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novabuild | معماری، پلان و رندر ۳بعدی مدرن</title>
+    <style>
+        :root {
+            --bg: #0d0f12;
+            --card-bg: #15181e;
+            --border: #262c36;
+            --gold: #d4af37;
+            --gold-light: #f5d77f;
+            --text-main: #f0f3f6;
+            --text-sub: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            direction: rtl;
+        }
+
+        header {
+            background: linear-gradient(180deg, #181d24 0%, #0d0f12 100%);
+            border-bottom: 2px solid var(--gold);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .brand {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 24px 16px 60px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 32px 0 16px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gold);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .card-body {
+            padding: 16px 20px;
+        }
+
+        .card-title {
+            color: var(--gold-light);
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        .render-box {
+            width: 100%;
+            background: #080a0c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* بخش استعلام قیمت */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            color: var(--text-sub);
+            font-size: 0.88rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #0f1216;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--gold);
+        }
+
+        .calc-total {
+            grid-column: 1 / -1;
+            background: #1f1b0a;
+            border: 2px dashed var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .price-val {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            margin: 6px 0;
+        }
+
+        /* دکمه‌های پیام‌رسان */
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .btn-group { grid-template-columns: 1fr; }
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .btn-tg { background: #229ED9; }
+        .btn-wa { background: #25D366; }
+
+        /* کیف پول تتر */
+        .wallet-card {
+            background: #0f1216;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .wallet-code {
+            background: #050608;
+            border: 1px solid #333;
+            color: var(--gold-light);
+            font-family: monospace;
+            padding: 12px;
+            border-radius: 6px;
+            word-break: break-all;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        .btn-copy {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            font-weight: 700;
+            padding: 10px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .copy-note {
+            display: none;
+            color: var(--gold);
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">NOVABUILD</div>
+        <div class="tagline">استودیو بین‌المللی طراحی معماری مدرن، نقشه‌کشی و رندرهای ۳بعدی</div>
+    </header>
+
+    <div class="container">
+
+        <!-- نمونه کار اول: مدل سه‌بعدی و محوطه‌سازی ویلا -->
+        <div class="section-header">🏛️ نمونه کار ۱: رندر ۳بعدی کانسپت و فضای سبز</div>
+        <div class="card">
+            <div class="render-box">
+                <svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#14181d"/>
+                            <stop offset="100%" stop-color="#0a0c0e"/>
+                        </linearGradient>
+                        <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#2a2e35"/>
+                            <stop offset="100%" stop-color="#16181b"/>
+                        </linearGradient>
+                        <linearGradient id="windowWarm" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f5e197" stop-opacity="0.9"/>
+                            <stop offset="100%" stop-color="#b89326" stop-opacity="0.4"/>
+                        </linearGradient>
+                    </defs>
+
+                    <rect width="800" height="440" fill="url(#skyGrad)"/>
+
+                    <!-- بستر لنداسکیپ و حیاط ویلایی -->
+                    <polygon points="400,70 760,220 400,410 40,220" fill="#1b1e22" stroke="#d4af37" stroke-width="1.5"/>
+
+                    <!-- فضای سبز چمن و درختچه‌ها -->
+                    <polygon points="400,220 720,220 580,350 400,300" fill="#243d26"/>
+                    <polygon points="100,230 330,230 330,320 160,285" fill="#243d26"/>
+
+                    <!-- سنگفرش ورودی و پارکینگ خودرو -->
+                    <polygon points="340,310 470,310 430,395 270,395" fill="#2f343b" stroke="#444"/>
+
+                    <!-- حجم اصلی ساختمان مدرن -->
+                    <polygon points="260,160 480,160 480,270 260,270" fill="url(#wallGrad)" stroke="#3a404a"/>
+                    
+                    <!-- سقف مسطح و لبه طلایی -->
+                    <polygon points="250,150 490,150 540,195 300,195" fill="#20242a" stroke="#d4af37" stroke-width="2"/>
+                    
+                    <!-- پنجره‌های قدی سرتاسری و نورپردازی گرم -->
+                    <rect x="280" y="195" width="80" height="70" fill="url(#windowWarm)" stroke="#222"/>
+                    <rect x="375" y="195" width="95" height="70" fill="url(#windowWarm)" stroke="#222"/>
+
+                    <!-- آلاچیق و نشیمن مدرن حیاط -->
+                    <line x1="560" y1="200" x2="560" y2="265" stroke="#d4af37" stroke-width="3"/>
+                    <line x1="640" y1="200" x2="640" y2="265" stroke="#d4af37" stroke-width="3"/>
+                    <line x1="550" y1="200" x2="650" y2="200" stroke="#d4af37" stroke-width="4"/>
+
+                    <text x="50" y="45" fill="#d4af37" font-size="14" font-weight="bold">پروژه: مدل ۳بعدی ویلای مدرن و فضای سبز</text>
+                </svg>
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">طراحی ویلای لوکس با فضای سبز اختصاصی</h3>
+                <p class="card-desc">شامل تحلیل نورگیری، پرگولا، نشیمن شبانه، متریال بتن اکسپوز و شیشه‌های سرتاسری.</p>
+            </div>
+        </div>
+
+        <!-- نمونه کار دوم: نقشه پلان و ستون‌گذاری ۱۰ در ۲۰ -->
+        <div class="section-header">📐 نمونه کار ۲: نقشه پلان معماری و ستون‌گذاری (زمین ۱۰×۲۰)</div>
+        <div class="card">
+            <div class="render-box">
+                <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="800" height="420" fill="#0b0e12"/>
+
+                    <!-- خطوط شطرنجی پس‌زمینه نقشه مهندسی -->
+                    <g stroke="#1a202c" stroke-width="0.7">
+                        <line x1="0" y1="70" x2="800" y2="70"/>
+                        <line x1="0" y1="140" x2="800" y2="140"/>
+                        <line x1="0" y1="210" x2="800" y2="210"/>
+                        <line x1="0" y1="280" x2="800" y2="280"/>
+                        <line x1="0" y1="350" x2="800" y2="350"/>
+                        <line x1="160" y1="0" x2="160" y2="420"/>
+                        <line x1="320" y1="0" x2="320" y2="420"/>
+                        <line x1="480" y1="0" x2="480" y2="420"/>
+                        <line x1="640" y1="0" x2="640" y2="420"/>
+                    </g>
+
+                    <!-- پوسته کلی زمین (عرض ۱۰ در طول ۲۰) -->
+                    <rect x="180" y="50" width="440" height="320" fill="#141820" stroke="#d4af37" stroke-width="2"/>
+                    <text x="400" y="40" fill="#d4af37" font-size="12" text-anchor="middle">عرض زمین: ۱۰ متر</text>
+                    <text x="145" y="215" fill="#d4af37" font-size="12" text-anchor="middle" transform="rotate(-90 145 215)">طول کل: ۲۰ متر</text>
+
+                    <!-- محدوده حیاط و فضای سبز (۱۰×۵) -->
+                    <rect x="180" y="50" width="440" height="80" fill="#18271e" stroke="#38523c" stroke-dasharray="4"/>
+                    <text x="400" y="95" fill="#68d391" font-size="13" text-anchor="middle">حیاط، پارکینگ و فضای سبز (۱۰×۵ متر)</text>
+
+                    <!-- زیربنای مسکونی (۱۰×۱۵) -->
+                    <rect x="180" y="130" width="440" height="240" fill="#1a1e26" stroke="#4a5568"/>
+
+                    <!-- فضاهای داخلی: سالن، اتاق‌ها و سرویس‌ها -->
+                    <line x1="180" y1="250" x2="620" y2="250" stroke="#4a5568" stroke-width="1.5"/>
+                    <line x1="400" y1="250" x2="400" y2="370" stroke="#4a5568" stroke-width="1.5"/>
+                    <line x1="280" y1="250" x2="280" y2="370" stroke="#4a5568" stroke-width="1.5"/>
+
+                    <text x="400" y="195" fill="#e2e8f0" font-size="14" text-anchor="middle">سالن پذیرایی و آشپزخانه مدرن</text>
+                    <text x="510" y="315" fill="#cbd5e0" font-size="13" text-anchor="middle">اتاق خواب مستر</text>
+                    <text x="340" y="315" fill="#cbd5e0" font-size="12" text-anchor="middle">اتاق خواب ۲</text>
+                    <text x="230" y="295" fill="#cbd5e0" font-size="11" text-anchor="middle">حمام (۲×۲.۵)</text>
+                    <text x="230" y="340" fill="#cbd5e0" font-size="11" text-anchor="middle">سرویس (۱.۵×۲)</text>
+
+                    <!-- نقاط ستون‌گذاری مهندسی -->
+                    <g fill="#d4af37">
+                        <circle cx="185" cy="135" r="5"/><circle cx="325" cy="135" r="5"/><circle cx="475" cy="135" r="5"/><circle cx="615" cy="135" r="5"/>
+                        <circle cx="185" cy="250" r="5"/><circle cx="325" cy="250" r="5"/><circle cx="475" cy="250" r="5"/><circle cx="615" cy="250" r="5"/>
+                        <circle cx="185" cy="365" r="5"/><circle cx="325" cy="365" r="5"/><circle cx="475" cy="365" r="5"/><circle cx="615" cy="365" r="5"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">نقشه کامل پلان، تفکیک فضاها و ستون‌گذاری</h3>
+                <p class="card-desc">محاسبه دقیق زیربنا، سرویس‌ها، توالت، حمام مستر و جانمایی ۱۲ ستون مهندسی استاندارد.</p>
+            </div>
+        </div>
+
+        <!-- محاسبه‌گر قیمت بر اساس متراژ و سازه -->
+        <div class="section-header">💰 محاسبه آنلاین هزینه پروژه</div>
+        <div class="card">
+            <div class="card-body">
+                <div class="calc-grid">
+                    <div class="form-item">
+                        <label>متراژ زمین یا زیربنا (مترمربع):</label>
+                        <input type="number" id="areaInput" value="200" min="50" max="5000" oninput="updatePrice()">
+                    </div>
+
+                    <div class="form-item">
+                        <label>پکیج انتخابی:</label>
+                        <select id="packageSelect" onchange="updatePrice()">
+                            <option value="1.5">طراحی پلان دوبعدی و ستون‌گذاری (۱.۵ USDT هر متر)</option>
+                            <option value="2.5">مدلسازی ۳بعدی کامل و فضای سبز (۲.۵ USDT هر متر)</option>
+                            <option value="3.5" selected>پکیج VIP (پلان + رندر ۳بعدی + لنداسکیپ) (۳.۵ USDT هر متر)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-item">
+                        <label>نوع سازه و ساخت:</label>
+                        <select id="typeSelect" onchange="updatePrice()">
+                            <option value="1">ویلایی مسکونی معمولی</option>
+                            <option value="1.2">لوکس و دوبلکس (+۲۰٪)</option>
+                            <option value="1.35">باغ‌ویلا با محوطه‌سازی کامل (+۳۵٪)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-item">
+                        <label>زمان تحویل:</label>
+                        <select id="timeSelect" onchange="updatePrice()">
+                            <option value="1">عادی (۷ تا ۱۰ روز)</option>
+                            <option value="1.3">فوری و اولویت دار (+۳۰٪)</option>
+                        </select>
+                    </div>
+
+                    <div class="calc-total">
+                        <span style="color: #aaa; font-size: 0.9rem;">مبلغ برآورد شده:</span>
+                        <div class="price-val" id="priceDisplay">۷۰۰ USDT</div>
+                        <span id="priceDetail" style="color: var(--text-sub); font-size: 0.85rem;">برای ۲۰۰ مترمربع</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- راه‌های ارتباطی -->
+        <div class="section-header">📞 ارتباط مستقیم و ثبت سفارش</div>
+        <div class="card">
+            <div class="card-body">
+                <p class="card-desc">جهت ارسال ابعاد زمین، مشاوره اولیه و شروع پروژه پیام دهید:</p>
+                <div class="btn-group">
+                    <a href="https://t.me/Ebi_one" target="_blank" class="btn btn-tg">
+                        پیام به تلگرام (@Ebi_one)
+                    </a>
+                    <a href="https://wa.me/novabuildworld" target="_blank" class="btn btn-wa">
+                        پیام به واتساپ (novabuildworld)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- کیف پول امن -->
+        <div class="section-header">💳 کیف پول امن تسویه حساب (USDT - TRC20)</div>
+        <div class="card">
+            <div class="card-body">
+                <div class="wallet-card">
+                    <span style="color: var(--gold); font-size: 0.85rem; font-weight: bold;">شبکه TRC20 (Tron)</span>
+                    <div class="wallet-code" id="walletTxt">GAPGPTMASKTOKEN3sta9u4w6bwX0X</div>
+                    <button class="btn-copy" onclick="copyWallet()">کپی آدرس کیف پول</button>
+                    <div class="copy-note" id="copyAlert">✓ آدرس کیف پول با موفقیت کپی شد</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function updatePrice() {
+            const area = parseFloat(document.getElementById('areaInput').value) || 0;
+            const pkg = parseFloat(document.getElementById('packageSelect').value);
+            const type = parseFloat(document.getElementById('typeSelect').value);
+            const time = parseFloat(document.getElementById('timeSelect').value);
+
+            let total = Math.round(area * pkg * type * time);
+            if (total < 100 && area > 0) total = 100;
+
+            document.getElementById('priceDisplay').innerText = total + " USDT";
+            document.getElementById('priceDetail').innerText = "برای " + area + " مترمربع طبق تنظیمات انتخابی";
+        }
+
+        function copyWallet() {
+            const txt = document.getElementById('walletTxt').innerText.trim();
+            navigator.clipboard.writeText(txt).then(() => {
+                const el = document.getElementById('copyAlert');
+                el.style.display = 'block';
+                setTimeout(() => el.style.display = 'none', 2500);
+            });
+        }
+
+        updatePrice();
+    </script>
+</body>
+</html>
