@@ -1,5 +1,582 @@
 <!DOCTYPE html>
+<html lang="fa" dir="rtl"><!DOCTYPE html>
 <html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نوساخت | Novabuild - مرجع تخصصی نقشه‌های معماری و ویلا</title>
+    <style>
+        :root {
+            --bg: #f4f3ef;
+            --card-bg: #ffffff;
+            --border: #dcd7c0;
+            --text-dark: #222222;
+            --text-sub: #555555;
+            --gold: #b37e28;
+            --gold-light: #fdf5e6;
+            --blue-tg: #229ED9;
+            --green-wa: #25D366;
+            --blueprint-bg: #0f2744;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, 'Vazirmatn', sans-serif; }
+        body { background: var(--bg); color: var(--text-dark); padding-bottom: 95px; }
+
+        header {
+            background: linear-gradient(180deg, #fcebc2 0%, #f6d895 100%);
+            border-bottom: 1px solid #e0c57c;
+            padding: 16px 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 600px;
+            margin: auto;
+        }
+        .logo-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #2b2210;
+        }
+        .logo-sub {
+            font-size: 0.7rem;
+            color: #74551d;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: #533e14;
+            font-weight: bold;
+        }
+        .nav-links a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 0 10px;
+        }
+
+        .hero-banner {
+            background: #2b2210;
+            color: #f7dfa5;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 15px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .hero-banner h2 { font-size: 1.05rem; margin-bottom: 6px; }
+        .hero-banner p { font-size: 0.78rem; color: #dcd7c0; line-height: 1.5; }
+
+        .section-header {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #242424;
+            margin: 22px 0 12px;
+        }
+
+        .villa-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .blueprint-container {
+            width: 100%;
+            background-color: var(--blueprint-bg);
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 18px 18px;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+        }
+        .blueprint-svg {
+            width: 100%;
+            max-height: 240px;
+            height: auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-bottom: 1px solid var(--border);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            background: #fff;
+        }
+        .info-cell {
+            padding: 9px 2px;
+            border-left: 1px solid var(--border);
+        }
+        .info-cell:last-child { border-left: none; }
+        .info-val { font-size: 1.05rem; font-weight: bold; color: #111; }
+        .info-lbl { font-size: 0.68rem; color: var(--text-sub); margin-top: 2px; }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #faf9f5;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.82rem;
+            gap: 4px;
+        }
+        .price-val {
+            font-weight: 800;
+            color: #8b1828;
+        }
+        .dim-val {
+            color: #333;
+            font-weight: bold;
+            direction: ltr;
+        }
+
+        .spaces-list {
+            padding: 10px 12px;
+            background: #fdfcf9;
+            border-bottom: 1px dashed var(--border);
+            font-size: 0.78rem;
+            line-height: 1.7;
+            color: #444;
+        }
+        .spaces-list strong { color: #8a6218; }
+
+        .card-actions {
+            padding: 10px 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #fff;
+        }
+        .btn-chat {
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.78rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-tg { background: var(--blue-tg); }
+        .btn-wa { background: var(--green-wa); }
+
+        /* بخش کیف پول ویژه */
+        .wallet-card {
+            background: #ffffff;
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(179, 126, 40, 0.15);
+        }
+        .wallet-title {
+            font-weight: bold;
+            color: #2b2210;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+        .wallet-sub {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .wallet-addr {
+            font-family: monospace;
+            background: #f4f3ed;
+            padding: 10px;
+            border: 1px solid #d5ceb8;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin: 8px 0;
+            word-break: break-all;
+            direction: ltr;
+            color: #111;
+            font-weight: bold;
+        }
+        .btn-copy {
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* فرم ثبت سفارش */
+        .order-box {
+            background: #fff;
+            border: 2px solid #dfc382;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .order-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #2b2210;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .order-desc {
+            font-size: 0.76rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .form-row { margin-bottom: 10px; }
+        .form-row label { display: block; font-size: 0.78rem; font-weight: bold; margin-bottom: 3px; color: #333; }
+        .form-row select, .form-row input {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            background: #fafafa;
+        }
+        .btn-order-send {
+            width: 100%;
+            background: #2b2210;
+            color: #f7dfa5;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: #f7dfa5;
+            border-top: 2px solid #dfc382;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            z-index: 9999;
+            box-shadow: -2px 10px rgba(0,0,0,0.08);
+        }
+        .nav-btn {
+            text-decoration: none;
+            color: #3f2f11;
+            font-size: 0.72rem;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        .nav-btn svg { width: 18px; height: 18px; fill: #3f2f11; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-top">
+            <div>
+                <div class="logo-title">نوساخت (NOVABUILD)</div>
+                <div class="logo-sub">بانک نقشه‌های اجرایی و پلان ویلایی</div>
+            </div>
+            <div class="nav-links">
+                <a href="#wallet">کیف پول تتر</a>
+                <span>|</span>
+                <a href="#order-sec">ثبت سفارش</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="hero-banner">
+            <h2>طراحی و فروش نقشه‌های فاز ۲ و معماری</h2>
+            <p>تحویل فایل‌های اتوکد (DWG) و سه‌بعدی با تخفیف‌های ویژه اقتصادی</p>
+        </div>
+
+        <!-- والت برجسته در بالا -->
+        <div class="wallet-card" id="wallet">
+            <div class="wallet-title">💳 کیف پول امن تتر (USDT - TRC20)</div>
+            <div class="wallet-sub">جهت پرداخت امن هزینه‌ها، آدرس زیر را کپی کرده و پس از واریز فیش را ارسال کنید:</div>
+            <div class="wallet-addr" id="wal">GAPGPTMASKTOKEN3sta9u4w6bwX0X</div>
+            <button class="btn-copy" onclick="copyWallet()">کپی آدرس کیف پول</button>
+            <div id="copy-msg" style="display:none; color:green; font-size:0.75rem; margin-top:6px; font-weight:bold;">✓ آدرس با موفقیت کپی شد</div>
+        </div>
+
+        <div class="section-header">نقشه‌ها و پلان‌های آماده (با قیمت‌های اقتصادی)</div>
+
+        <!-- کارت ۱: ویلا ۲۲۳ -->
+        <div class="villa-card">
+            <div class="blueprint-container">
+                <svg class="blueprint-svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="10" width="450" height="175" fill="#132f50" stroke="#7fe3ff" stroke-width="2" rx="4"/>
+                    <rect x="35" y="20" width="225" height="95" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="147" y="60" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">سالن پذیرایی (VILLA-223)</text>
+                    <text x="147" y="82" fill="#a5f3fc" font-size="11" text-anchor="middle">۷۰ مترمربع (۱۰ × ۷)</text>
+
+                    <rect x="268" y="20" width="122" height="95" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="329" y="60" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">آشپزخانه</text>
+                    <text x="329" y="82" fill="#a5f3fc" font-size="11" text-anchor="middle">۲۲ مترمربع</text>
+
+                    <rect x="398" y="20" width="67" height="95" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="431" y="70" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">سرویس</text>
+
+                    <rect x="35" y="123" width="135" height="52" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="102" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">خواب مستر (۲۴متر)</text>
+
+                    <rect x="178" y="123" width="112" height="52" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="234" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">خواب دوم (۱۸متر)</text>
+
+                    <rect x="298" y="123" width="167" height="52" fill="#0b525b" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="381" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">پله دوبلکس + تراس</text>
+
+                    <line x1="25" y1="195" x2="475" y2="195" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="250" y="191" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">ابعاد کلی: ۱۶.۵ × ۱۶ متر (دوبلکس استخردار)</text>
+                </svg>
+            </div>
+            <div class="info-grid">
+                <div class="info-cell"><div class="info-val">۲</div><div class="info-lbl">طبقه</div></div>
+                <div class="info-cell"><div class="info-val">۳</div><div class="info-lbl">خواب</div></div>
+                <div class="info-cell"><div class="info-val">۳</div><div class="info-lbl">سرویس</div></div>
+                <div class="info-cell"><div class="info-val">۲۸۹</div><div class="info-lbl">متراژ (متر)</div></div>
+            </div>
+            <div class="price-row">
+                <div class="price-val">۱۹0 تتر / ۱۹ م تومان</div>
+                <div class="dim-val">کد: VILLA-223</div>
+            </div>
+            <div class="spaces-list">
+                <strong>تفکیک فضاها:</strong> سالن ۷۰متر | آشپزخانه ۲۲متر | خواب مستر ۲۴متر با کلوزت + ۲ خواب استاندارد ۱۸متری.
+            </div>
+            <div class="card-actions">
+                <a href="https://t.me/Ebi_one?text=سلام،%20خرید%20نقشه%20ویلا-۲۲۳%20(پرداخت%20با%20تتر)" target="_blank" class="btn-chat btn-tg">خرید با تتر / تلگرام</a>
+                <a href="https://wa.me/novabuildworld?text=سلام،%20خرید%20نقشه%20ویلا-۲۲۳" target="_blank" class="btn-chat btn-wa">خرید در واتساپ</a>
+            </div>
+        </div>
+
+        <!-- کارت ۲: ویلا ۲۰۷ -->
+        <div class="villa-card">
+            <div class="blueprint-container">
+                <svg class="blueprint-svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="10" width="450" height="175" fill="#132f50" stroke="#7fe3ff" stroke-width="2" rx="4"/>
+                    <rect x="35" y="20" width="235" height="95" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="152" y="60" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">پذیرایی فلت (VILLA-207)</text>
+                    <text x="152" y="82" fill="#a5f3fc" font-size="11" text-anchor="middle">۵۵ مترمربع</text>
+
+                    <rect x="278" y="20" width="187" height="95" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="371" y="60" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">آشپزخانه جزیره</text>
+                    <text x="371" y="82" fill="#a5f3fc" font-size="11" text-anchor="middle">۱۸ مترمربع</text>
+
+                    <rect x="35" y="123" width="138" height="52" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="104" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">خواب مستر (۲۰متر)</text>
+
+                    <rect x="180" y="123" width="138" height="52" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="249" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">خواب دوم (۱۶متر)</text>
+
+                    <rect x="325" y="123" width="140" height="52" fill="#0b525b" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="395" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">سرویس + لاندری</text>
+
+                    <line x1="25" y1="195" x2="475" y2="195" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="250" y="191" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">ابعاد کلی: ۱۲.۱ × ۷.۳ متر (مدرن اقتصادی)</text>
+                </svg>
+            </div>
+            <div class="info-grid">
+                <div class="info-cell"><div class="info-val">۲</div><div class="info-lbl">طبقه</div></div>
+                <div class="info-cell"><div class="info-val">۳</div><div class="info-lbl">خواب</div></div>
+                <div class="info-cell"><div class="info-val">۲</div><div class="info-lbl">سرویس</div></div>
+                <div class="info-cell"><div class="info-val">۲۳۴</div><div class="info-lbl">متراژ (متر)</div></div>
+            </div>
+            <div class="price-row">
+                <div class="price-val">۱۵۰ تتر / ۱۵ م تومان</div>
+                <div class="dim-val">کد: VILLA-207</div>
+            </div>
+            <div class="spaces-list">
+                <strong>تفکیک فضاها:</strong> سالن ۵۵متر | آشپزخانه ۱۸متر | خواب مستر ۲۰متر + خواب فرزندان و لاندری روم.
+            </div>
+            <div class="card-actions">
+                <a href="https://t.me/Ebi_one?text=سلام،%20خرید%20نقشه%20ویلا-۲۰۷%20(پرداخت%20با%20تتر)" target="_blank" class="btn-chat btn-tg">خرید با تتر / تلگرام</a>
+                <a href="https://wa.me/novabuildworld?text=سلام،%20خرید%20نقشه%20ویلا-۲۰۷" target="_blank" class="btn-chat btn-wa">خرید در واتساپ</a>
+            </div>
+        </div>
+
+        <!-- کارت ۳: ویلا تریپلکس ۳۱۰ -->
+        <div class="villa-card">
+            <div class="blueprint-container">
+                <svg class="blueprint-svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="10" width="450" height="175" fill="#132f50" stroke="#7fe3ff" stroke-width="2" rx="4"/>
+                    <rect x="35" y="20" width="200" height="95" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="135" y="60" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">سالن لوکس (VILLA-310)</text>
+                    <text x="135" y="82" fill="#a5f3fc" font-size="11" text-anchor="middle">۸۵ مترمربع</text>
+
+                    <rect x="243" y="20" width="222" height="95" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="354" y="60" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">آشپزخانه و ناهارخوری</text>
+                    <text x="354" y="82" fill="#a5f3fc" font-size="11" text-anchor="middle">۳۵ مترمربع</text>
+
+                    <rect x="35" y="123" width="145" height="52" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="107" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">سوئیت مهمان</text>
+
+                    <rect x="188" y="123" width="140" height="52" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="258" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">جکوزی + سونا</text>
+
+                    <rect x="336" y="123" width="129" height="52" fill="#0b525b" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="400" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">روف گاردن</text>
+
+                    <line x1="25" y1="195" x2="475" y2="195" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="250" y="191" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">ابعاد کلی: ۱۴ × ۱۸ متر (تریپلکس لاکچری)</text>
+                </svg>
+            </div>
+            <div class="info-grid">
+                <div class="info-cell"><div class="info-val">۳</div><div class="info-lbl">طبقه</div></div>
+                <div class="info-cell"><div class="info-val">۴</div><div class="info-lbl">خواب</div></div>
+                <div class="info-cell"><div class="info-val">۵</div><div class="info-lbl">سرویس</div></div>
+                <div class="info-cell"><div class="info-val">۳۵۰</div><div class="info-lbl">متراژ (متر)</div></div>
+            </div>
+            <div class="price-row">
+                <div class="price-val">۲۵۰ تتر / ۲۵ م تومان</div>
+                <div class="dim-val">کد: VILLA-310</div>
+            </div>
+            <div class="spaces-list">
+                <strong>تفکیک فضاها:</strong> سالن لوکس ۸۵متر | آشپزخانه ۳۵متر | سونا و جکوزی اختصاصی + ۴ خواب مستر.
+            </div>
+            <div class="card-actions">
+                <a href="https://t.me/Ebi_one?text=سلام،%20خرید%20نقشه%20ویلا-۳۱۰%20(پرداخت%20با%20تتر)" target="_blank" class="btn-chat btn-tg">خرید با تتر / تلگرام</a>
+                <a href="https://wa.me/novabuildworld?text=سلام،%20خرید%20نقشه%20ویلا-۳۱۰" target="_blank" class="btn-chat btn-wa">خرید در واتساپ</a>
+            </div>
+        </div>
+
+        <!-- کارت ۴: ویلا فلت ۱۵۵ -->
+        <div class="villa-card">
+            <div class="blueprint-container">
+                <svg class="blueprint-svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="10" width="450" height="175" fill="#132f50" stroke="#7fe3ff" stroke-width="2" rx="4"/>
+                    <rect x="35" y="20" width="260" height="95" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="165" y="60" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">سالن و پذیرایی (VILLA-155)</text>
+                    <text x="165" y="82" fill="#a5f3fc" font-size="11" text-anchor="middle">۵۰ مترمربع</text>
+
+                    <rect x="303" y="20" width="162" height="95" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="384" y="60" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">آشپزخانه</text>
+                    <text x="384" y="82" fill="#a5f3fc" font-size="11" text-anchor="middle">۱۶ مترمربع</text>
+
+                    <rect x="35" y="123" width="210" height="52" fill="#183d66" stroke="#7fe3ff" stroke-width="1.5"/>
+                    <text x="140" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">دو خواب استاندارد</text>
+
+                    <rect x="253" y="123" width="212" height="52" fill="#0b525b" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="359" y="154" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">سرویس + پاسیو</text>
+
+                    <line x1="25" y1="195" x2="475" y2="195" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="250" y="191" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">ابعاد کلی: ۱۰ × ۱۶ متر (فلت یک طبقه)</text>
+                </svg>
+            </div>
+            <div class="info-grid">
+                <div class="info-cell"><div class="info-val">۱</div><div class="info-lbl">طبقه</div></div>
+                <div class="info-cell"><div class="info-val">۲</div><div class="info-lbl">خواب</div></div>
+                <div class="info-cell"><div class="info-val">۲</div><div class="info-lbl">سرویس</div></div>
+                <div class="info-cell"><div class="info-val">۱۶۰</div><div class="info-lbl">متراژ (متر)</div></div>
+            </div>
+            <div class="price-row">
+                <div class="price-val">۱۱۰ تتر / ۱۱ م تومان</div>
+                <div class="dim-val">کد: VILLA-155</div>
+            </div>
+            <div class="spaces-list">
+                <strong>تفکیک فضاها:</strong> سالن ۵۰متر | آشپزخانه ۱۶متر | ۲ خواب نورگیر عالی + پاسیو داخلی.
+            </div>
+            <div class="card-actions">
+                <a href="https://t.me/Ebi_one?text=سلام،%20خرید%20نقشه%20ویلا-۱۵۵%20(پرداخت%20با%20تتر)" target="_blank" class="btn-chat btn-tg">خرید با تتر / تلگرام</a>
+                <a href="https://wa.me/novabuildworld?text=سلام،%20خرید%20نقشه%20ویلا-۱۵۵" target="_blank" class="btn-chat btn-wa">خرید در واتساپ</a>
+            </div>
+        </div>
+
+        <!-- فرم ثبت سفارش -->
+        <div class="order-box" id="order-sec">
+            <div class="order-title">📐 ثبت سفارش نقشه و پلان اختصاصی</div>
+            <div class="order-desc">اگر ابعاد زمین شما متفاوت است، مشخصات را وارد کنید تا مستقیم در تلگرام پیام ارسال شود:</div>
+            
+            <div class="form-row">
+                <label>نوع پروژه:</label>
+                <select id="userType">
+                    <option value="ویلای دوبلکس مدرن">ویلای دوبلکس مدرن</option>
+                    <option value="ویلای فلت یک طبقه">ویلای فلت یک طبقه</option>
+                    <option value="ویلای تریپلکس لاکچری">ویلای تریپلکس لاکچری</option>
+                    <option value="طراحی محوطه و استخر">طراحی محوطه و استخر</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>ابعاد یا متراژ زمین (مترمربع):</label>
+                <input type="text" id="userArea" placeholder="مثلاً: بر ۱۲ در عمق ۲۵ متر">
+            </div>
+
+            <div class="form-row">
+                <label>شماره تماس یا آیدی شما:</label>
+                <input type="text" id="userContact" placeholder="شماره موبایل یا آیدی تلگرام">
+            </div>
+
+            <button class="btn-order-send" onclick="sendOrder()">ارسال درخواست به تلگرام</button>
+        </div>
+
+    </div>
+
+    <div class="bottom-nav">
+        <a href="#wallet" class="nav-btn">
+            <svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            کیف پول تتر
+        </a>
+        <a href="https://t.me/Ebi_one" class="nav-btn">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            مشاوره
+        </a>
+        <a href="#order-sec" class="nav-btn">
+            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            سفارش
+        </a>
+        <a href="#" class="nav-btn" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">
+            <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm0-15l9.5-6 9.5 6v2H2V7z"/></svg>
+            بالای صفحه
+        </a>
+    </div>
+
+    <script>
+        function copyWallet() {
+            const addr = document.getElementById('wal').innerText.trim();
+            navigator.clipboard.writeText(addr).then(() => {
+                const msg = document.getElementById('copy-msg');
+                msg.style.display = 'block';
+                setTimeout(() => msg.style.display = 'none', 2500);
+            });
+        }
+
+        function sendOrder() {
+            const type = document.getElementById('userType').value;
+            const area = document.getElementById('userArea').value || 'مشخص نشده';
+            const contact = document.getElementById('userContact').value || 'مشخص نشده';
+            
+            const text = `سلام، درخواست طراحی نقشه دارم:%0A- نوع پروژه: ${type}%0A- متراژ/ابعاد: ${area}%0A- تماس: ${contact}`;
+            window.open(`https://t.me/Ebi_one?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
