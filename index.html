@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaBuild.art | Creative Studio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{margin:0;background:#07101e;color:#f1f5f9;font-family:Arial,sans-serif}
+.glass{background:#111e31;border:1px solid #293d58;border-radius:18px;overflow:hidden}
+.btn{background:#08a7fa;color:#06101e;padding:11px 18px;border-radius:25px;font-weight:bold;display:inline-block}
+.muted{color:#a9bdd0}
+.media{width:100%;height:230px;object-fit:cover;background:#182c48;display:block}
+video{width:100%;background:#000;display:block;max-height:400px}
+.fallback{height:230px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#302c79,#101c39);font-size:22px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header class="p-5 border-b border-slate-700">
+<div class="max-w-6xl mx-auto flex justify-between items-center">
+<h2 class="text-2xl font-bold">Nova<span class="text-sky-400">Build.art</span></h2>
+<a href="#works" class="btn">Portfolio</a>
+</div>
+</header>
+
+<section class="px-5 py-20 text-center">
+<p class="text-sky-400 mb-4">DIGITAL DESIGN STUDIO</p>
+<h1 class="text-4xl md:text-6xl font-bold">
+Creative Design & Digital Architecture
+</h1>
+<p class="muted mt-5 max-w-2xl mx-auto">
+Architectural concepts, professional logos, digital art and creative visual projects.
+</p>
+<a href="#works" class="btn mt-8">View Our Work</a>
+</section>
+
+<main id="works" class="max-w-6xl mx-auto px-4 py-10">
+<h2 class="text-3xl font-bold mb-3">Our Portfolio</h2>
+<p class="muted mb-8">Explore our latest creative projects.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+<article class="glass">
+<img class="media"
+src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900"
+alt="Modern villa"
+onerror="this.outerHTML='<div class=&quot;fallback&quot;>Modern Villa Architecture</div>'">
+<div class="p-5">
+<p class="text-sky-400 text-sm">ARCHITECTURE</p>
+<h3 class="text-xl font-bold mt-2">Modern Luxury Villa</h3>
+<p class="muted mt-2">Modern home design and architectural visualization.</p>
+</div>
+</article>
+
+<article class="glass">
+<img class="media"
+src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=900"
+alt="Creative branding"
+onerror="this.outerHTML='<div class=&quot;fallback&quot;>Smart Logo Design</div>'">
+<div class="p-5">
+<p class="text-sky-400 text-sm">BRANDING</p>
+<h3 class="text-xl font-bold mt-2">Smart Logo Pack</h3>
+<p class="muted mt-2">Modern logo and brand identity concepts.</p>
+</div>
+</article>
+
+<article class="glass">
+<img class="media"
+src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=900"
+alt="Digital artwork"
+onerror="this.outerHTML='<div class=&quot;fallback&quot;>Digital Art Collection</div>'">
+<div class="p-5">
+<p class="text-sky-400 text-sm">DIGITAL ART</p>
+<h3 class="text-xl font-bold mt-2">Digital Art Collection</h3>
+<p class="muted mt-2">Creative illustrations and digital artwork.</p>
+</div>
+</article>
+
+</div>
+
+<section class="mt-16">
+<h2 class="text-3xl font-bold mb-3">Video Portfolio</h2>
+<p class="muted mb-6">Watch our design presentation.</p>
+
+<div class="glass p-3">
+<video controls playsinline preload="metadata"
+poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900">
+<source src="videos/portfolio.mp4" type="video/mp4">
+Your browser does not support video playback.
+</video>
+<div class="p-4">
+<h3 class="text-xl font-bold">Our Creative Showreel</h3>
+<p class="muted mt-2">Architecture, branding and digital artwork.</p>
+</div>
+</div>
+</section>
+
+<section class="mt-16 text-center glass p-8">
+<h2 class="text-2xl font-bold">Need a Custom Project?</h2>
+<p class="muted mt-3">Contact us directly for custom design orders.</p>
+<a class="btn mt-6" href="https://t.me/Ebi_one">
+Contact on Telegram
+</a>
+</section>
+</main>
+
+<footer class="text-center border-t border-slate-700 p-8 mt-12">
+<h2 class="text-xl font-bold">NovaBuild.art</h2>
+<p class="muted mt-3">Build. Design. Create.</p>
+<p class="text-sky-400 mt-3">@Ebi_one</p>
+</footer>
+
+</body>
+</html>
